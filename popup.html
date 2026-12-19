@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>LinkedIn Automation</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header><img src="icons/icon48.png" alt="" width="32" height="32"><h1>LinkedIn Automation</h1></header>
+
+  <form id="scelta">
+    <label class="voce">
+      <input type="radio" name="modo" value="collega" checked>
+      <span class="segno verde"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></span>
+      <span class="testo"><b>Aggiungi collegamenti</b><small>Dai suggerimenti della tua rete</small></span>
+    </label>
+    <div id="quanti">
+      <label for="max">Quanti</label>
+      <button type="button" data-passo="-10" aria-label="Diminuisci di 10">−</button>
+      <input id="max" type="number" min="1" max="999" value="100" inputmode="numeric">
+      <button type="button" data-passo="10" aria-label="Aumenta di 10">+</button>
+    </div>
+    <label class="voce">
+      <input type="radio" name="modo" value="followers">
+      <span class="segno rosso"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></span>
+      <span class="testo"><b>Non seguire i follower</b><small>Solo chi ti segue e che segui anche tu</small></span>
+    </label>
+    <label class="voce">
+      <input type="radio" name="modo" value="following">
+      <span class="segno arancio"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span>
+      <span class="testo"><b>Non seguire più nessuno</b><small>Tutti i profili che segui</small></span>
+    </label>
+    <button id="avvia" class="principale">Avvia</button>
+  </form>
+
+  <section id="corso" hidden>
+    <p id="titolo"></p>
+    <p id="numero"></p>
+    <progress id="barra"></progress>
+    <div id="quantiCorso"></div>
+    <p class="nota">Tieni visibile la scheda di LinkedIn.</p>
+    <button id="ferma" type="button" class="principale scuro">Ferma</button>
+  </section>
+
+  <p id="stato" role="status" hidden></p>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+:root {
+  color-scheme: light dark;
+  --blu: #0a66c2;
+  --testo: light-dark(#1d2226, #f1f3f5);
+  --tenue: light-dark(#5e6770, #a5adb5);
+  --bordo: light-dark(#dfe3e7, #3b4248);
+  --scelto: light-dark(#eaf3fc, #1f3347);
+}
+* { box-sizing: border-box; margin: 0 }
+[hidden] { display: none !important }
+body { width: 312px; padding: 16px; font: 14px/1.4 system-ui, sans-serif; color: var(--testo); background: light-dark(#fff, #1b1f23) }
+header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px }
+h1 { font-size: 16px; font-weight: 600 }
+form { display: grid; gap: 8px }
+.voce { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--bordo); border-radius: 10px; cursor: pointer }
+.voce:has(:checked) { border-color: var(--blu); background: var(--scelto) }
+.voce:has(:focus-visible) { outline: 2px solid var(--blu); outline-offset: 2px }
+.voce input { position: absolute; opacity: 0; pointer-events: none }
+.segno { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50% }
+.segno svg { width: 14px; stroke: #fff; stroke-width: 2.6; fill: none }
+.verde { background: #16a34a } .rosso { background: #dc2626 } .arancio { background: #f97316 }
+.testo b { display: block; font-weight: 600 }
+small, .nota { font-size: 12px; color: var(--tenue) }
+#quanti { display: flex; align-items: center; gap: 6px; padding: 0 4px 4px 12px }
+#quanti label { margin-right: auto }
+#quanti button, #max { height: 32px; border: 1px solid var(--bordo); border-radius: 8px; background: transparent; color: inherit; font: inherit }
+#quanti button { width: 32px; font-size: 18px; line-height: 1; cursor: pointer }
+#max { width: 64px; text-align: center; font-weight: 600; appearance: textfield }
+#max::-webkit-inner-spin-button { display: none }
+.principale { width: 100%; height: 40px; margin-top: 6px; border: 0; border-radius: 20px; background: var(--blu); color: #fff; font: 600 14px system-ui, sans-serif; cursor: pointer }
+.principale:hover { filter: brightness(1.1) }
+.scuro { background: light-dark(#1d2226, #4a535b) }
+button:focus-visible, #max:focus-visible { outline: 2px solid var(--blu); outline-offset: 2px }
+#corso { text-align: center }
+#numero { font-size: 40px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums }
+progress { width: 100%; height: 6px; margin: 8px 0; accent-color: var(--blu) }
+#corso #quanti { padding: 4px 0 8px; text-align: left }
+#stato { margin-top: 12px; text-align: center; font-size: 13px; color: var(--tenue) }
+#stato.errore { color: light-dark(#b91c1c, #fca5a5) }
